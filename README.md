@@ -1,5 +1,7 @@
 # ascii-field
 
+[![test](https://github.com/RomanGarratt/ascii-field/actions/workflows/test.yml/badge.svg)](https://github.com/RomanGarratt/ascii-field/actions/workflows/test.yml)
+
 Any canvas, image, video or GPU shader, drawn as live text.
 
 ![A raymarched torus and sphere drawn in running text, the brightest letters set in the heaviest weight](docs/hero.png)
@@ -11,10 +13,10 @@ Any canvas, image, video or GPU shader, drawn as live text.
 ## Quick start
 
 ```sh
-git clone <this repo> && cd ascii-field
+git clone https://github.com/RomanGarratt/ascii-field && cd ascii-field
 python3 -m http.server 8080      # any static server works
 # open http://localhost:8080/demo/
-node --test                      # 40 tests for the pure parts, Node 20 or later
+node --test                      # 58 tests for the pure parts, Node 20 or later
 ```
 
 In your own page:
@@ -119,11 +121,11 @@ src/
   ramp.js       ink coverage and ramp building (pure)
   glyphs.js     glyph table (pure)
   layout.js     word wrapping the text into the grid (pure)
-test/           node:test suites for every pure module
+test/           node:test suites for every pure module (compose, levels, dither, edges, budget, ramp, glyphs, layout)
 demo/           static demo page
 ```
 
-About 57 KB of commented source, under 20 KB gzipped. The demo font is Martian Mono (variable weight, SIL Open Font License, see `demo/fonts/OFL.txt`); without it the library falls back to the system monospace, where weight steps collapse to what the system font has and alpha carries the tone.
+About 57 KB of commented source. Measured with `gzip -9`: about 19.6 KB for `src/*.js` concatenated into one file, about 23.5 KB if each file is gzipped on its own. The demo font is Martian Mono (variable weight, SIL Open Font License, see `demo/fonts/OFL.txt`); without it the library falls back to the system monospace, where weight steps collapse to what the system font has and alpha carries the tone.
 
 ## API
 
