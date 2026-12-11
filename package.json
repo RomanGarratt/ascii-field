@@ -1,0 +1,17 @@
+{
+  "name": "ascii-field",
+  "version": "0.1.0",
+  "description": "Render any canvas, image, video or procedural shader scene as live text. Zero dependencies, ES modules.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src", "LICENSE", "README.md"],
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["ascii", "canvas", "webgl", "shader", "dither", "text-rendering", "generative"],
+  "author": "Roman Garratt",
+  "license": "MIT"
+}
