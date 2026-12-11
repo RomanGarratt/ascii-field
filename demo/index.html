@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ascii-field demo</title>
+  <meta name="description" content="Any canvas, image, video or shader scene, rendered as live text.">
+  <link rel="preload" href="fonts/martian-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+
+  <main class="panel" id="panel">
+    <header>
+      <h1>ascii-field</h1>
+      <p class="lede">A moving picture drawn as text. Each cell is a character; the source decides how much ink it gets.</p>
+    </header>
+
+    <fieldset class="modes">
+      <legend>Mode</legend>
+      <div class="mode-list" id="modes"></div>
+      <p class="note" id="mode-note" aria-live="polite"></p>
+    </fieldset>
+
+    <div class="row">
+      <label for="source">Source</label>
+      <select id="source"></select>
+    </div>
+    <div class="row" id="file-row" hidden>
+      <label for="file">File</label>
+      <input id="file" type="file" accept="image/*,video/*">
+    </div>
+    <div class="row">
+      <label for="ramp">Ramp</label>
+      <select id="ramp"></select>
+    </div>
+    <div class="row">
+      <label for="palette">Colour</label>
+      <select id="palette"></select>
+    </div>
+    <div class="row">
+      <label for="cell">Cell <output id="cell-out" for="cell">10</output> px</label>
+      <input id="cell" type="range" min="5" max="20" step="1" value="10">
+    </div>
+
+    <div class="actions">
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
+      <button type="button" id="next">Next scene</button>
+      <button type="button" id="hide">Hide panel</button>
+    </div>
+
+    <p class="stats" id="stats" aria-live="off">starting</p>
+    <p class="status" id="status" role="status"></p>
+    <p class="foot">Keys 1 to 7 switch mode, P pauses. <a href="../README.md">How it works</a></p>
+  </main>
+  <button type="button" class="show-panel" id="show" hidden>Show panel</button>
+
+  <noscript><p class="noscript">This demo draws on a canvas with JavaScript. The README explains what it does.</p></noscript>
+</body>
+</html>
